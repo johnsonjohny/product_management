@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Product manager{% endblock %}</title>
+    <style>
+        body { max-width: 900px; margin: 2rem auto; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; color: #202124; }
+        nav { display: flex; gap: 1rem; margin-bottom: 2rem; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { text-align: left; padding: .65rem; border-bottom: 1px solid #ddd; }
+        form p { margin: 1rem 0; }
+        input, select { padding: .4rem; }
+        .message { padding: .6rem; background: #edf7ed; }
+        .actions { display: flex; gap: .75rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'product_list' %}">Products</a>
+        <a href="{% url 'product_create' %}">Add product</a>
+    </nav>
+    {% if messages %}
+        {% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}
+    {% endif %}
+    <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
