@@ -1,4 +1,6 @@
+from django.shortcuts import render
 
+<<<<<<< HEAD
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
 from .forms import ProductForm
@@ -52,3 +54,6 @@ def product_list(request):
         'search': search,
         'category': category, 
     })
+=======
+# Create your views here.
+>>>>>>> 21c7fd847935d5a153a2eb19060ff5e59e77ebf6
