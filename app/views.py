@@ -2,12 +2,24 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import ProductForm
-from .models import product
+from .models import Product
 
 
 def product_list(request):
-    products = product.objects.order_by("id")
-    return render(request, "app/product_list.html", {"products": products})
+    products = Product.objects.order_by("id")
+    search = request.GET.get("search", "").strip()
+    selected_category = request.GET.get("category", "")
+    if search:
+        products = products.filter(product_name__icontains=search)
+    if selected_category:
+        products = products.filter(category=selected_category)
+
+    return render(request, "app/product_list.html", {
+        "products": products,
+        "search": search,
+        "selected_category": selected_category,
+        "category_choices": Product._meta.get_field("category").choices,
+    })
 
 
 def product_create(request):
@@ -24,7 +36,7 @@ def product_create(request):
 
 
 def update_product(request, id):
-    item = get_object_or_404(product, id=id)
+    item = get_object_or_404(Product, id=id)
     if request.method == "POST":
         form = ProductForm(request.POST, instance=item)
         if form.is_valid():
@@ -38,7 +50,7 @@ def update_product(request, id):
 
 
 def delete_product(request, id):
-    item = get_object_or_404(product, id=id)
+    item = get_object_or_404(Product, id=id)
     if request.method == "POST":
         item.delete()
         messages.success(request, "Product deleted successfully.")
