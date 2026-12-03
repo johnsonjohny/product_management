@@ -1,7 +1,26 @@
 
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
+from .forms import ProductForm
 from .models import Product
+
+
+def product_list(request):
+    products = Product.objects.order_by("id")
+    return render(request, "app/product_list.html", {"products": products})
+
+
+def product_create(request):
+    if request.method == "POST":
+        form = ProductForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Product added successfully!")
+            return redirect("product_list")
+    else:
+        form = ProductForm()
+
+    return render(request, "app/product_form.html", {"form": form})
 
 
 def delete_product(request, id):
